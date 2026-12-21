@@ -161,6 +161,29 @@
       width: 56px;
       height: 56px;
       flex-shrink: 0;
+      display: block;
+    }
+
+    .bottle-trigger {
+      padding: 2px;
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: border-color 140ms ease, background-color 140ms ease;
+    }
+
+    .bottle-trigger:hover {
+      background: var(--surface);
+      border-color: var(--border-strong);
+    }
+
+    .bottle-hint {
+      display: block;
+      margin-top: 0.15rem;
+      font-size: 0.76rem;
+      color: var(--text-muted);
     }
 
     .product-name {
@@ -455,14 +478,23 @@
         </header>
 
         <div class="product-preview">
-          <svg class="product-svg" viewBox="0 0 64 64" aria-hidden="true">
-            <rect x="24" y="6" width="16" height="8" rx="2" fill="#44403c" />
-            <rect class="bottle-body" x="18" y="14" width="28" height="44" rx="6" fill="#1c1917" />
-            <rect x="22" y="24" width="20" height="3" rx="1.5" fill="rgba(255,255,255,0.28)" />
-          </svg>
+          <button
+            type="button"
+            class="bottle-trigger"
+            data-bottle-trigger
+            aria-label="Trocar cor da garrafa (cor atual: Preto carvão)"
+            title="Clica na garrafa para trocar a cor"
+          >
+            <svg class="product-svg" viewBox="0 0 64 64" aria-hidden="true">
+              <rect x="24" y="6" width="16" height="8" rx="2" fill="#44403c" />
+              <rect class="bottle-body" x="18" y="14" width="28" height="44" rx="6" fill="#1c1917" />
+              <rect x="22" y="24" width="20" height="3" rx="1.5" fill="rgba(255,255,255,0.28)" />
+            </svg>
+          </button>
           <div>
             <p class="product-name">Garrafa Térmica 500 ml</p>
             <p class="product-meta">24,90 € · Cor atual: <strong data-current-label>Preto carvão</strong></p>
+            <span class="bottle-hint">Clica na garrafa para trocar a cor</span>
           </div>
         </div>
 
@@ -495,14 +527,23 @@
         </header>
 
         <div class="product-preview">
-          <svg class="product-svg" viewBox="0 0 64 64" aria-hidden="true">
-            <rect x="24" y="6" width="16" height="8" rx="2" fill="#44403c" />
-            <rect class="bottle-body" x="18" y="14" width="28" height="44" rx="6" fill="#1c1917" />
-            <rect x="22" y="24" width="20" height="3" rx="1.5" fill="rgba(255,255,255,0.28)" />
-          </svg>
+          <button
+            type="button"
+            class="bottle-trigger"
+            data-bottle-trigger
+            aria-label="Trocar cor da garrafa (cor atual: Preto carvão)"
+            title="Clica na garrafa para trocar a cor"
+          >
+            <svg class="product-svg" viewBox="0 0 64 64" aria-hidden="true">
+              <rect x="24" y="6" width="16" height="8" rx="2" fill="#44403c" />
+              <rect class="bottle-body" x="18" y="14" width="28" height="44" rx="6" fill="#1c1917" />
+              <rect x="22" y="24" width="20" height="3" rx="1.5" fill="rgba(255,255,255,0.28)" />
+            </svg>
+          </button>
           <div>
             <p class="product-name">Garrafa Térmica 500 ml</p>
             <p class="product-meta">24,90 € · Cor atual: <strong data-current-label>Preto carvão</strong></p>
+            <span class="bottle-hint">Clica na garrafa para trocar a cor</span>
           </div>
         </div>
 
@@ -553,14 +594,23 @@
         </header>
 
         <div class="product-preview">
-          <svg class="product-svg" viewBox="0 0 64 64" aria-hidden="true">
-            <rect x="24" y="6" width="16" height="8" rx="2" fill="#44403c" />
-            <rect class="bottle-body" x="18" y="14" width="28" height="44" rx="6" fill="#1c1917" />
-            <rect x="22" y="24" width="20" height="3" rx="1.5" fill="rgba(255,255,255,0.28)" />
-          </svg>
+          <button
+            type="button"
+            class="bottle-trigger"
+            data-bottle-trigger
+            aria-label="Trocar cor da garrafa (cor atual: Preto carvão)"
+            title="Clica na garrafa para trocar a cor"
+          >
+            <svg class="product-svg" viewBox="0 0 64 64" aria-hidden="true">
+              <rect x="24" y="6" width="16" height="8" rx="2" fill="#44403c" />
+              <rect class="bottle-body" x="18" y="14" width="28" height="44" rx="6" fill="#1c1917" />
+              <rect x="22" y="24" width="20" height="3" rx="1.5" fill="rgba(255,255,255,0.28)" />
+            </svg>
+          </button>
           <div>
             <p class="product-name">Garrafa Térmica 500 ml</p>
             <p class="product-meta">24,90 € · Cor atual: <strong data-current-label>Preto carvão</strong></p>
+            <span class="bottle-hint">Clica na garrafa para trocar a cor</span>
           </div>
         </div>
 
@@ -662,14 +712,35 @@
     supportPill.classList.add(supportsBaseSelect ? "is-supported" : "is-fallback");
 
     // 2. Atualização da pré-visualização da garrafa em qualquer cartão
+    const COLOR_KEYS = Object.keys(COLORS);
+
     function updateCardPreview(card, value) {
       const color = COLORS[value];
       if (!color || !card) return;
       const body = card.querySelector(".bottle-body");
       const labelEl = card.querySelector("[data-current-label]");
+      const trigger = card.querySelector("[data-bottle-trigger]");
       if (body) body.setAttribute("fill", color.hex);
       if (labelEl) labelEl.textContent = color.label;
+      if (trigger) trigger.setAttribute("aria-label", `Trocar cor da garrafa (cor atual: ${color.label})`);
+      card.dataset.currentColor = value;
     }
+
+    // Trocar cor diretamente ao clicar na garrafa, mantendo o controlo sincronizado
+    document.querySelectorAll("[data-bottle-trigger]").forEach((trigger) => {
+      trigger.addEventListener("click", () => {
+        const card = trigger.closest(".card");
+        const select = card.querySelector("select[name='color']");
+        const current = select ? select.value : (card.dataset.currentColor || COLOR_KEYS[0]);
+        const next = COLOR_KEYS[(COLOR_KEYS.indexOf(current) + 1) % COLOR_KEYS.length];
+        if (select) {
+          select.value = next;
+          select.dispatchEvent(new Event("change"));
+          return;
+        }
+        card.dispatchEvent(new CustomEvent("bottle:select", { detail: { value: next } }));
+      });
+    });
 
     // Ligar os dois <select> (Versão 1 e Versão 2) à pré-visualização
     document.querySelectorAll("select[name='color']").forEach((select) => {
@@ -836,6 +907,11 @@
         if (isOpen && !root.contains(event.target)) {
           closeListbox(false);
         }
+      });
+
+      card.addEventListener("bottle:select", (event) => {
+        const idx = options.findIndex((opt) => opt.dataset.value === event.detail.value);
+        if (idx !== -1) selectIndex(idx);
       });
     })();
   </script>
